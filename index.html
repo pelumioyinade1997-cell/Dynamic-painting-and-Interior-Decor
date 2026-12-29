@@ -121,11 +121,27 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-fil
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 .work{border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .work .pic{aspect-ratio:4/3;background:var(--tone);background-size:cover;background-position:center;transition:transform .5s}
+.work button.pic{display:block;width:100%;padding:0;border:0;cursor:zoom-in}
 .work .frame{overflow:hidden}
 .work:hover .pic{transform:scale(1.06)}
 .work figcaption{padding:18px 22px}
 .work b{display:block;color:var(--brand)}
 .work small{color:var(--muted)}
+.lightbox{position:relative;width:min(94vw,1100px);max-width:none;max-height:94vh;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.lightbox::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}
+.lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:12px}
+.lightbox p{margin-top:12px;font-weight:600}
+.lightbox-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+
+/* ---------- Video gallery ---------- */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.video-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+.video-card figcaption{padding:18px 22px}
+.video-card b{display:block;color:var(--brand)}
+.video-card small{color:var(--muted)}
+.video-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,var(--soft),var(--deep));display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.video-placeholder span{display:block;font-size:2.2rem;margin-bottom:6px}
 
 /* ---------- Before / After ---------- */
 .ba-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
@@ -168,6 +184,13 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-fil
 .quote p{margin-bottom:18px}
 .quote b{color:var(--brand)}
 .quote small{display:block;color:var(--muted)}
+.review-form{max-width:760px;margin:36px auto 0;padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.review-form h3{font-size:1.35rem;margin-bottom:8px}
+.review-form>p{color:var(--muted);margin-bottom:20px}
+.review-form label{font-weight:600;color:var(--heading)}
+.review-form textarea{resize:vertical}
+.review-form .btn{justify-self:start}
+.review-note{font-size:.85rem;color:var(--muted)}
 
 /* ---------- Contact ---------- */
 .contact{background:var(--deep);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -204,6 +227,7 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <nav class="links" id="links">
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
+      <a href="#videos">Videos</a>
       <a href="#colours">Colours</a>
       <a href="#colour-accuracy">Colour Accuracy</a>
       <a href="#process">Process</a>
@@ -254,6 +278,18 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;text-align:center}
       <div class="head"><span class="eyebrow">Selected projects</span><h2>A look at our recent work.</h2></div>
       <div class="filters" id="filters"></div>
       <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- Video gallery -->
+  <section id="videos">
+    <div class="wrap reveal">
+      <div class="head">
+        <span class="eyebrow">See us at work</span>
+        <h2>Project videos.</h2>
+        <p class="lead">Short clips showing completed rooms, finishes and work in progress.</p>
+      </div>
+      <div class="video-grid" id="video-grid"></div>
     </div>
   </section>
 
@@ -330,6 +366,25 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="wrap reveal">
       <div class="head"><span class="eyebrow">Kind words</span><h2>Clients who love their space.</h2></div>
       <div class="quotes" id="quotes"></div>
+      <form class="review-form" id="review-form">
+        <h3>Had work done by us?</h3>
+        <p>Tell us how it went. Your review will open in WhatsApp for you to send to us.</p>
+        <label for="review-name">Your name</label>
+        <input id="review-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label for="review-rating">Your rating</label>
+        <select id="review-rating" name="rating" required>
+          <option value="">Choose a rating</option>
+          <option value="5">5 stars - Excellent</option>
+          <option value="4">4 stars - Very good</option>
+          <option value="3">3 stars - Good</option>
+          <option value="2">2 stars - Could be better</option>
+          <option value="1">1 star - Poor</option>
+        </select>
+        <label for="review-text">Your review</label>
+        <textarea id="review-text" name="review" rows="4" minlength="10" maxlength="1000" placeholder="Share a few details about your experience" required></textarea>
+        <span class="review-note">WhatsApp will open with your review ready to send. It won’t be published automatically.</span>
+        <button class="btn accent" type="submit">Send review via WhatsApp</button>
+      </form>
     </div>
   </section>
 
@@ -356,6 +411,12 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;text-align:center}
 </main>
 
 <footer><div class="wrap" id="foot"></div></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Project image">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img id="lightbox-image" alt="">
+  <p id="lightbox-caption"></p>
+</dialog>
 
 <script>
 /* ============================ EDIT YOUR CONTENT HERE ============================ */
@@ -385,13 +446,19 @@ const CONFIG = {
   projects: [
     { title: "Modern living room", cat: "Interior", note: "Warm linen walls, white trim", img: "Living.jpeg", tone: "#e8dccb" },
     { title: "Family home exterior", cat: "Exterior", note: "Full repaint with weatherproof finish", img: "full.jpeg", tone: "#9fc3cf" },
-    { title: "Feature wall", cat: "Decorative", note: "Textured stucco in terracotta", img: "tera.jpeg", tone: "#d9825b" },
-    { title: "Boutique office", cat: "Commercial", note: "Calm sage with charcoal accents", img: "Line.jpeg", tone: "#b9c7b0" },
+    { title: "Feature wall", cat: "Decorative", note: "Stucco", img: "Stucco.jpeg", tone: "#d9825b" },
+    { title: "Quality Paint Production", cat: "Commercial", note: " Emulsion Finish , Satin Finish , Matte Finish and more", img: "paint.jpeg", tone: "#b9c7b0" },
     { title: "Master bedroom", cat: "Interior", note: "Soft blush with panel detail", img: "bedroom.jpeg", tone: "#efc9c0" },
-    { title: "Restaurant refresh", cat: "Commercial", note: "Deep navy and brass finishes", img: "New.jpeg", tone: "#2b3a55" }
+    { title: "Restaurant refresh", cat: "Commercial", note: "Deep navy and brass finishes", img: "Restaurant .jpeg", tone: "#2b3a55" }
   ],
 
-  before: "before 1.jpeg", after: "After 1.jpeg",                  // paths to your before/after photos
+  /* video: add an MP4 or WebM file path. poster: optional preview image. */
+  videos: [
+    { title: "Living Room", note: "Finish showcase", video: "vid.mp4", poster: "full.jpeg" },
+    { title: "studio Design", note: "Finish showcase", video: "Studio.mp4", poster: "tera.jpeg" }
+  ],
+
+  before: "before 1.jpeg", after: "After 2.jpeg",                 // paths to your before/after photos
 
   colours: [
     ["Warm Linen", "#e8dccb"], ["Sage Whisper", "#b9c7b0"], ["Ocean Mist", "#9fc3cf"], ["Terracotta", "#d9825b"],
@@ -440,7 +507,10 @@ function drawGallery(){
   $("filters").innerHTML = cats.map(c => `<button class="chip ${c === active ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
   $("gallery").innerHTML = CONFIG.projects.filter(p => active === "All" || p.cat === active).map(p => {
     const bg = p.img ? `background-image:url('${p.img}')` : "";
-    return `<figure class="work" style="--tone:${p.tone}"><div class="frame"><div class="pic" style="${bg}"></div></div>
+    const pic = p.img
+      ? `<button class="pic" type="button" style="${bg}" aria-label="View ${p.title} image" data-image="${p.img}" data-title="${p.title}"></button>`
+      : `<div class="pic"></div>`;
+    return `<figure class="work" style="--tone:${p.tone}"><div class="frame">${pic}</div>
       <figcaption><b>${p.title}</b><small>${p.cat} \u00B7 ${p.note}</small></figcaption></figure>`;
   }).join("");
 }
@@ -449,6 +519,26 @@ $("filters").addEventListener("click", e => {
   const b = e.target.closest(".chip");
   if(b){ active = b.dataset.c; drawGallery(); }
 });
+$("gallery").addEventListener("click", e => {
+  const imageButton = e.target.closest(".pic[data-image]");
+  if(!imageButton) return;
+  $("lightbox-image").src = imageButton.dataset.image;
+  $("lightbox-image").alt = `${imageButton.dataset.title} project`;
+  $("lightbox-caption").textContent = imageButton.dataset.title;
+  $("lightbox").showModal();
+});
+$("lightbox-close").addEventListener("click", () => $("lightbox").close());
+$("lightbox").addEventListener("click", e => {
+  if(e.target === e.currentTarget) e.currentTarget.close();
+});
+
+/* Video gallery */
+$("video-grid").innerHTML = CONFIG.videos.map(v => {
+  const media = v.video
+    ? `<video controls preload="metadata"${v.poster ? ` poster="${v.poster}"` : ""}><source src="${v.video}"></video>`
+    : `<div class="video-placeholder"><div><span>&#9654;</span>Add a video file in CONFIG.videos</div></div>`;
+  return `<figure class="video-card">${media}<figcaption><b>${v.title}</b><small>${v.note}</small></figcaption></figure>`;
+}).join("");
 
 /* Before / after slider */
 if(CONFIG.before) $("before").style.backgroundImage = `url('${CONFIG.before}')`;
@@ -478,6 +568,11 @@ $("askColour").addEventListener("click", () => { $("fm").value = `I\u2019d like 
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const text = `Hello ${CONFIG.brand}! I\u2019m ${$("fn").value} (${$("fp").value}).\nService: ${$("fs").value || "Not sure yet"}\n${$("fm").value}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+});
+$("review-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = `Hello ${CONFIG.brand}! I\u2019d like to share a review.\nName: ${$("review-name").value.trim()}\nRating: ${$("review-rating").value}/5\nReview: ${$("review-text").value.trim()}`;
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
 });
 
